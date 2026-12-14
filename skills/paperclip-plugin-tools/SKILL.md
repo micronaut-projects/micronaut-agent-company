@@ -39,7 +39,7 @@ Tools the agents of this company use, all with `repository` as `owner/repo`. Eac
 | `update_issue` | Adding or removing `status:` and `closed:` labels, closing with a native reason; removing or restoring `status: in progress` | | yes | yes | yes | |
 | `push_branch_files` | Commits on the issue's `cliponaut/issue-<issue>` branch; the Engineer's merges of the pull request's base (`mergeBranch`) | | yes | yes | | |
 | `create_pull_request` | One pull request from `cliponaut/issue-<issue>` | | | yes | | |
-| `request_pull_request_reviewers` | The Engineer asking the maintainers who know the issue to review its new pull request, once; the Reviewer asking the `reviewers` team on a T1 or T2 fork pull request | yes | | yes | | |
+| `request_pull_request_reviewers` | Not used by the Engineer, which requests no reviewers; the Reviewer asking the `reviewers` team on a T1 or T2 fork pull request | yes | | yes | | |
 | `list_organization_projects`, `add_pull_request_to_project` | Adding the Engineer's new pull request to the Platform release boards, once | | | yes | | |
 | `run_in_sandbox`, `get_sandbox_run` | Gradle tasks for a pushed commit in the build sandbox | | yes | yes | | |
 | `sync_private_mirror` | Bringing the plugin's read-only mirror of a private repository the plugin config lists up to date; only the review context script calls it, and no token reaches you | | | | | yes |

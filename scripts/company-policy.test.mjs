@@ -404,10 +404,12 @@ test("the Engineer stops on risky fixes and proves a failure pre-existing on the
   assert.match(branch, /agent-branch\.mjs merge --repo/);
 });
 
-test("the Engineer asks maintainers to review and adds release boards once, never after a maintainer's change", async () => {
+test("the Engineer requests no reviewers and adds release boards once, never after a maintainer's change", async () => {
   const skill = await read("skills/micronaut-bugfix/SKILL.md");
-  assert.match(skill, /`request_pull_request_reviewers` from the maintainers who know the issue/);
-  assert.match(skill, /Leave out bots, the App and anyone else/);
+  assert.match(skill, /- Request no reviewers\. The review policy asks maintainers itself/);
+  assert.doesNotMatch(skill, /from the maintainers who know the issue/);
+  const { body: engineer } = frontmatter(await read("agents/engineer/AGENTS.md"));
+  assert.match(engineer, /Never request reviewers: the review policy asks maintainers/);
   assert.match(skill, /Platform BOM release boards/);
   assert.match(skill, /each open prerelease board of that same release/);
   assert.match(skill, /Never add, remove or change reviewers or boards afterwards/);
