@@ -461,7 +461,9 @@ export async function prepareReviewContext(options) {
     return { status: "already_reviewed", ...base };
   }
   if (!options.full && state.reviews >= MAX_REVIEWS_PER_PULL_REQUEST) {
-    return { status: "budget_used", ...base, reviews: state.reviews, previousConclusion: state.conclusion ?? null };
+    // A commit nobody reviewed cannot carry an earlier verdict: on the App's own pull request its check is
+    // neutral, so a maintainer decides instead of an old approval merging it or an old failure blocking it.
+    return { status: "budget_used", ...base, reviews: state.reviews, conclusion: "neutral" };
   }
 
   const mergeBase = (await git(gitDir, ["merge-base", `refs/base/${options.base}`, head])).trim();

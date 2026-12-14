@@ -217,7 +217,8 @@ test("a pull request gets at most four reviews unless a maintainer asks for a fr
   fixture.commit({ "src/main/java/io/micronaut/F5.java": "class F5 {}\n" }, "commit 5");
   const used = await prepareReviewContext(optionsFor(fixture));
   assert.equal(used.status, "budget_used");
-  assert.equal(used.previousConclusion, "failure");
+  assert.equal(used.conclusion, "neutral", "an unreviewed commit never carries the last verdict");
+  assert.equal(used.previousConclusion, undefined);
   assert.equal((await prepareReviewContext(optionsFor(fixture, ["--full"]))).status, "ready", "a mention still gets a fresh review");
   assert.throws(() => parseArgs(["--mark-reviewed", "--repo", "a/b", "--pr", "1", "--head", "a".repeat(40), "--conclusion", "maybe"]), /--conclusion/);
 });
