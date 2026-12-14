@@ -98,9 +98,9 @@ Tick the documentation box when you changed docs; with no reproduction, tick the
 
 Right after opening it:
 
-- Request reviews with `request_pull_request_reviewers` from the maintainers who know the issue: its author and the people who commented on it, when their association is `owner`, `member` or `collaborator`. Leave out bots, the App and anyone else; at most three, the ones who commented most recently first. When nobody qualifies, request no one: the repository's code owners are asked anyway.
+- Request no reviewers. The review policy asks maintainers itself, once CI is green (Sonar included) and Cliponaut's AI review passed, so a request from you would only ask them too early.
 - Add the pull request to the Micronaut Platform release boards that will ship it. The organization's open projects (`list_organization_projects`, organization `micronaut-projects`) are Platform BOM release boards, such as `4.10.3 Release` or `5.0.0-M3`, not module versions. Pick the earliest open Platform release that can take this module's next patch: on a module's current line that is the open board for the next Platform patch or minor release of the current Platform line; for a GA target, also each open prerelease board of that same release (`5.0.0-M3` with `5.0.0 Release`). Add it to each with `add_pull_request_to_project`. When no open board fits clearly, add none and say in one line of the pull request comment on the issue that a maintainer should pick the board.
-- Do both once. Never add, remove or change reviewers or boards afterwards: a maintainer who moves the pull request to another board, or changes its reviewers, has decided.
+- Add the boards once. Never add, remove or change reviewers or boards afterwards: a maintainer who moves the pull request to another board, or changes its reviewers, has decided.
 
 ## Following up on your pull request
 
