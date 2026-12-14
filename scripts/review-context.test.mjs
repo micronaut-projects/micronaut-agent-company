@@ -234,6 +234,10 @@ test("the base branch is classified by the release its projectVersion builds", (
   assert.ok(classifyTarget("4.10.0-SNAPSHOT", latest).allowedTypes.includes("type: enhancement"));
   assert.ok(!classifyTarget("4.10.0-SNAPSHOT", latest).allowedTypes.includes("type: breaking"));
   assert.ok(classifyTarget("5.0.0-SNAPSHOT", latest).allowedTypes.includes("type: breaking"));
+  assert.ok(!classifyTarget("4.9.11-SNAPSHOT", latest).allowedTypes.includes("type: deprecated"));
+  assert.ok(classifyTarget("4.10.0-SNAPSHOT", latest).allowedTypes.includes("type: deprecated"));
+  assert.ok(!classifyTarget("4.10.0-SNAPSHOT", latest).allowedTypes.includes("type: removed"));
+  assert.ok(classifyTarget("5.0.0-SNAPSHOT", latest).allowedTypes.includes("type: removed"));
 });
 
 test("a large diff is split between files into parts, and none is dropped", () => {

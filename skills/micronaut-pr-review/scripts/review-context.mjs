@@ -159,8 +159,8 @@ export function latestRelease(lsRemoteTags) {
 /** `type:` labels each kind of base branch can take under SemVer. */
 export const TYPES_BY_TARGET = {
   patch: ["type: bug", "type: regression", "type: improvement", "type: docs", "type: dependency-upgrade", "type: task"],
-  minor: ["type: bug", "type: regression", "type: improvement", "type: docs", "type: dependency-upgrade", "type: task", "type: enhancement"],
-  major: ["type: bug", "type: regression", "type: improvement", "type: docs", "type: dependency-upgrade", "type: task", "type: enhancement", "type: breaking"],
+  minor: ["type: bug", "type: regression", "type: improvement", "type: docs", "type: dependency-upgrade", "type: task", "type: enhancement", "type: deprecated"],
+  major: ["type: bug", "type: regression", "type: improvement", "type: docs", "type: dependency-upgrade", "type: task", "type: enhancement", "type: deprecated", "type: breaking", "type: removed"],
 };
 
 /**
