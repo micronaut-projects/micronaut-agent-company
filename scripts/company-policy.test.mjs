@@ -373,6 +373,7 @@ test("the Reviewer converges instead of finding a new blocker on every push", as
   assert.match(skill, /`status: "budget_used"`/);
   const reviewer = await read("agents/reviewer/AGENTS.md");
   assert.match(reviewer, /On `no_new_changes` or `budget_used`, post no findings/);
+  assert.match(reviewer, /the script's `conclusion` \(`neutral`\) for `budget_used`/);
   assert.match(reviewer, /--mark-reviewed --conclusion <verdict>/);
 });
 

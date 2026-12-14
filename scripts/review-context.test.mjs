@@ -214,10 +214,24 @@ test("a pull request gets at most four reviews unless a maintainer asks for a fr
     assert.equal((await prepareReviewContext(optionsFor(fixture))).status, "ready");
     assert.equal((await mark(head, ["--conclusion", index === 4 ? "failure" : "success"])).reviews, index);
   }
+  // A base merge that leaves the patch byte-identical is not a new commit to review, even past the budget: the last
+  // verdict stays, so a failure is not cleared.
+  sh(fixture.work, "checkout", "--quiet", "4.9.x");
+  write(fixture.work, "README.md", "base change\n");
+  sh(fixture.work, "add", ".");
+  sh(fixture.work, "commit", "--quiet", "-m", "base moves");
+  sh(fixture.work, "push", "--quiet", "origin", "4.9.x");
+  sh(fixture.work, "checkout", "--quiet", "fix");
+  sh(fixture.work, "merge", "--quiet", "--no-edit", "4.9.x");
+  sh(fixture.work, "push", "--quiet", "--force", "origin", "HEAD:refs/pull/7/head");
+  const merged = await prepareReviewContext(optionsFor(fixture));
+  assert.equal(merged.status, "no_new_changes");
+  assert.equal(merged.previousConclusion, "failure");
   fixture.commit({ "src/main/java/io/micronaut/F5.java": "class F5 {}\n" }, "commit 5");
   const used = await prepareReviewContext(optionsFor(fixture));
   assert.equal(used.status, "budget_used");
-  assert.equal(used.previousConclusion, "failure");
+  assert.equal(used.conclusion, "neutral", "an unreviewed commit never carries the last verdict");
+  assert.equal(used.previousConclusion, undefined);
   assert.equal((await prepareReviewContext(optionsFor(fixture, ["--full"]))).status, "ready", "a mention still gets a fresh review");
   assert.throws(() => parseArgs(["--mark-reviewed", "--repo", "a/b", "--pr", "1", "--head", "a".repeat(40), "--conclusion", "maybe"]), /--conclusion/);
 });
