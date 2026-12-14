@@ -516,3 +516,17 @@ test("the Reviewer reviews drafts on every push and is not woken again for the s
   const { body } = frontmatter(await read("agents/reviewer/AGENTS.md"));
   assert.match(body, /do not wait for CI or mention its absence/);
 });
+
+test("the Engineer implements every validated non-feature issue type and leaves feature work to maintainers", async () => {
+  const skill = await read("skills/micronaut-bugfix/SKILL.md");
+  assert.match(skill, /`type: enhancement`, `type: improvement` or `type: breaking`, or with no `type:` label at all, gets no work/);
+  for (const type of ["bug", "regression", "docs", "task", "dependency-upgrade", "deprecated", "removed"]) {
+    assert.match(skill, new RegExp("Every other type is yours:.*`type: " + type + "`"), type);
+  }
+  assert.match(skill, /Never change `\.github\/workflows\/` or `\.github\/actions\/`/);
+  assert.match(skill, /the smallest one that fully meets the acceptance check and can be reverted on its own/);
+  const { body } = frontmatter(await read("agents/engineer/AGENTS.md"));
+  assert.match(body, /`type: enhancement`, `type: improvement` and `type: breaking` stay with the maintainers/);
+  const triage = await read("skills/micronaut-issue-triage/SKILL.md");
+  assert.match(triage, /Any other type \(`docs`, `dependency-upgrade`, `task`, `deprecated` or `removed`\): state the acceptance check/);
+});

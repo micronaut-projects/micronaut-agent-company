@@ -46,7 +46,7 @@ Take the first outcome that applies. Each run writes at most one comment.
      - It passes and a commit in `unreleasedCommits` fixes the symptom: outcome 7, not released yet.
      - It passes otherwise: the bug does not reproduce. Comment in a few lines with what you tested (the test class and the sandbox run id, with the test's source in a collapsed `<details>` block, since its branch is deleted), on which branch and version, and anything the sandbox could not cover (such as a database or another module); ask for a minimal failing example on the latest release, and say a maintainer will reopen the issue when one comes. Label `closed: cannot reproduce` and close with `stateReason` `not_planned`.
      - You cannot write a test because the report lacks a detail: that is outcome 6; ask for exactly that detail with `status: awaiting feedback`.
-   - `docs`, `dependency-upgrade` or `task`: state the acceptance check (what must be true when it is done) and add `status: validated`.
+   - Any other type (`docs`, `dependency-upgrade`, `task`, `deprecated` or `removed`): state the acceptance check (what must be true when it is done, concrete enough for the Engineer to implement without asking; when the issue offers several ways, say which one meets it) and add `status: validated`.
 
 ## Reproduce a bug
 
@@ -74,5 +74,5 @@ Your `cliponaut/issue-<issue>` branch exists only to run the test in the sandbox
 - Comments are short, factual and polite, with links as evidence. No apologies, no praise, no promises of a fix or a date.
 - Never ask the reporter to run something you would not run yourself, and never tell them to disable security settings.
 - `status: awaiting validation` always comes with an @-mention of a named maintainer; it never stands alone.
-- Use the existing labels only: `status: awaiting feedback`, `status: awaiting validation`, `status: validated` (only after a reproduction failed as reported, or for `docs`, `dependency-upgrade` and `task`), `closed: question`, `closed: duplicate`, `closed: notabug`, `closed: cannot reproduce`. Never remove a label a person added, and never set `type:`, `priority:` or `risk-tier:` labels.
+- Use the existing labels only: `status: awaiting feedback`, `status: awaiting validation`, `status: validated` (only after a reproduction failed as reported, or for the other non-feature types of outcome 8), `closed: question`, `closed: duplicate`, `closed: notabug`, `closed: cannot reproduce`. Never remove a label a person added, and never set `type:`, `priority:` or `risk-tier:` labels.
 - Pass `llmModel` to `add_issue_comment` and to `update_issue` when it has a body.
