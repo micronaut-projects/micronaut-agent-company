@@ -12,7 +12,7 @@ goals:
   - Triage every non-feature issue within the hour: answer questions, ask for missing details, close duplicates and already-fixed reports with evidence, and queue real bugs for reproduction.
   - Spend model tokens only on judgment. Filtering, CI-finish detection, deduplication, diff preparation and publishing are deterministic code in the GitHub plugin or in skill scripts.
   - Never merge, push outside the agents' own `cliponaut/*` branches, resolve review threads or lower a risk tier. Approve only a reviewed commit with nothing blocking. Merges follow the review policy: a T0 change merges on the AI approval after CI; T1 and T2 changes need a maintainer.
-  - Fix validated bugs with a reproduction test and the smallest change that makes it pass, and see each fix pull request through CI and review.
+  - Implement validated issues of every type except feature work (enhancements, improvements and breaking changes stay with maintainers): bugs with a reproduction test and the smallest change that makes it pass, docs, tasks and dependency upgrades with the smallest change that meets the acceptance check; see each pull request through CI and review.
   - Learn across runs through the shared company memory, so a repository convention or a known false positive is recorded once and recalled by every later run.
 tags:
   - micronaut
